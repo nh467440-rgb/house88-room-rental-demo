@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House88 — Hệ thống Quản lý &amp; Cho thuê Phòng trọ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/House88.css" />
+  <link rel="stylesheet" href="css/Details.css" />
+  <link rel="stylesheet" href="css/house88-final-polish.css" />
+  <link rel="stylesheet" href="css/demo.css" />
+</head>
+<body>
+  <!-- NAVBAR (Đồng bộ từ _Navbar.cshtml) -->
+  <header>
+    <nav class="house-navbar">
+      <div class="house-navbar-inner">
+        <button type="button" class="nav-brand border-0 bg-transparent p-0" data-nav="home">
+          House<span>88</span>
+        </button>
+
+        <div class="nav-menu">
+          <button type="button" class="nav-link-item is-active" data-nav="home">Trang chủ</button>
+          <button type="button" class="nav-link-item" data-nav="favorites">
+            Phòng yêu thích (<span id="favCountBadge">1</span>)
+          </button>
+          <button type="button" class="nav-link-item" data-nav="tenant">Cổng khách thuê</button>
+          <button type="button" class="nav-link-item" data-nav="admin">Quản trị (Admin)</button>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-nav-soft border-0" data-nav="tenant">
+            <i class="fa-solid fa-house-user"></i>
+            <span>Khách thuê</span>
+          </button>
+          <button type="button" class="btn-nav-search border-0" data-nav="admin">
+            <i class="fa-solid fa-gears"></i>
+            <span>Admin Demo</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- VIEW 1: TRANG CHỦ & TÌM KIẾM PHÒNG -->
+    <div class="demo-view is-active" data-view="home">
+      <div class="home-page">
+        <section class="home-hero">
+          <div class="home-hero__decor home-hero__decor--one"></div>
+          <div class="home-hero__decor home-hero__decor--two"></div>
+
+          <div class="container home-hero__inner">
+            <div class="home-hero__content">
+              <div class="home-badge">
+                <span></span>
+                Nền tảng tìm kiếm phòng trọ hiện đại
+              </div>
+
+              <h1 class="home-hero__title">
+                Tìm phòng trọ phù hợp với nhu cầu của bạn
+              </h1>
+
+              <p class="home-hero__desc">
+                House88 giúp bạn tìm kiếm phòng trọ nhanh chóng, an toàn, minh bạch và dễ dàng theo khu vực, loại phòng và mức giá.
+              </p>
+
+              <div class="home-hero__stats">
+                <div class="home-stat">
+                  <strong>98%</strong>
+                  <span>Khách hàng hài lòng</span>
+                </div>
+                <div class="home-stat">
+                  <strong>24/7</strong>
+                  <span>Hỗ trợ người thuê</span>
+                </div>
+                <div class="home-stat">
+                  <strong>100%</strong>
+                  <span>Thông tin rõ ràng</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-search-card">
+              <div class="home-search-card__header">
+                <h2>Tìm phòng ngay</h2>
+                <p>Lọc nhanh phòng trọ theo nhu cầu của bạn</p>
+              </div>
+
+              <form id="searchForm" class="home-search-form">
+                <div class="form-group">
+                  <label for="filterKhuVuc">Khu vực</label>
+                  <div class="form-control-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="filterKhuVuc">
+                      <option value="">Tất cả khu vực</option>
+                      <option value="Phường 1">Phường 1, Vũng Tàu</option>
+                      <option value="Thắng Tam">Phường Thắng Tam, Vũng Tàu</option>
+                      <option value="Rạch Dừa">Phường Rạch Dừa, Vũng Tàu</option>
+                      <option value="Phường 7">Phường 7, Vũng Tàu</option>
+                      <option value="Bình Thạnh">Bình Thạnh, TP. Hồ Chí Minh</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="filterCategory">Loại hình</label>
+                  <div class="form-control-icon">
+                    <i class="fas fa-home"></i>
+                    <select id="filterCategory">
+                      <option value="">Tất cả loại hình</option>
+                      <option value="1">Phòng trọ sinh viên</option>
+                      <option value="2">Phòng có gác lửng</option>
+                      <option value="3">Căn hộ mini / Studio</option>
+                      <option value="4">Phòng đầy đủ nội thất</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="filterGia">Mức giá</label>
+                  <div class="form-control-icon">
+                    <i class="fas fa-coins"></i>
+                    <select id="filterGia">
+                      <option value="">Tất cả mức giá</option>
+                      <option value="0-2000000">Dưới 2 triệu</option>
+                      <option value="2000000-3500000">2 - 3.5 triệu</option>
+                      <option value="3500000-max">Trên 3.5 triệu</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="filterKeyword">Từ khóa</label>
+                  <div class="form-control-icon">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="filterKeyword" placeholder="Nhập tên đường, mã phòng, khu vực..." />
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn-primary-full">
+                    <i class="fas fa-search"></i>Tìm kiếm phòng
+                  </button>
+                  <button type="button" id="resetFilterBtn" class="btn btn-light border px-3" title="Đặt lại bộ lọc">
+                    <i class="fas fa-rotate-left"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROOMS -->
+        <section class="rooms-section" id="roomsSection">
+          <div class="container">
+            <div class="section-heading">
+              <div class="section-label"><span></span>Dành cho bạn</div>
+              <h2>Phòng trọ nổi bật</h2>
+              <p id="roomsCountLabel">Danh sách phòng trọ được cập nhật mới, đầy đủ thông tin và dễ dàng đặt lịch xem phòng.</p>
+            </div>
+
+            <div class="category-pills" id="categoryPills"></div>
+            <div class="room-grid" id="roomsGrid"></div>
+          </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section class="process-section">
+          <div class="container">
+            <div class="section-heading">
+              <div class="section-label"><span></span>Quy trình</div>
+              <h2>Thuê phòng dễ dàng</h2>
+              <p>Chỉ với 4 bước đơn giản, người thuê có thể tìm và đặt phòng nhanh chóng.</p>
+            </div>
+            <div class="process-grid">
+              <div class="process-card">
+                <div class="process-card__number">01</div>
+                <div class="process-card__icon"><i class="fas fa-search"></i></div>
+                <h3>Tìm kiếm</h3>
+                <p>Lọc phòng theo khu vực, loại hình, mức giá và từ khóa mong muốn.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-card__number">02</div>
+                <div class="process-card__icon"><i class="far fa-comment-dots"></i></div>
+                <h3>Liên hệ</h3>
+                <p>Xem thông tin chi tiết, liên hệ chủ phòng và đặt lịch xem phòng.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-card__number">03</div>
+                <div class="process-card__icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Xác nhận</h3>
+                <p>Kiểm tra thông tin phòng, giá thuê, tiện ích và điều kiện thuê.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-card__number">04</div>
+                <div class="process-card__icon"><i class="fas fa-key"></i></div>
+                <h3>Nhận phòng</h3>
+                <p>Hoàn tất đặt phòng, thanh toán cọc và nhận phòng theo lịch hẹn.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHY -->
+        <section class="why-section">
+          <div class="container">
+            <div class="section-heading">
+              <div class="section-label"><span></span>House88</div>
+              <h2>Vì sao chọn House88?</h2>
+              <p>Nền tảng hỗ trợ người thuê tìm phòng nhanh, rõ ràng và thuận tiện.</p>
+            </div>
+            <div class="why-grid">
+              <div class="why-card">
+                <div class="why-card__icon why-card__icon--success"><i class="fas fa-check-circle"></i></div>
+                <h3>Thông tin rõ ràng</h3>
+                <p>Phòng trọ được hiển thị đầy đủ giá, địa chỉ và hình ảnh.</p>
+              </div>
+              <div class="why-card">
+                <div class="why-card__icon why-card__icon--primary"><i class="fas fa-bolt"></i></div>
+                <h3>Tìm kiếm nhanh</h3>
+                <p>Bộ lọc giúp người thuê dễ dàng tìm phòng phù hợp.</p>
+              </div>
+              <div class="why-card">
+                <div class="why-card__icon why-card__icon--warning"><i class="fas fa-headset"></i></div>
+                <h3>Hỗ trợ tiện lợi</h3>
+                <p>Giao diện dễ dùng, phù hợp với cả người thuê và quản trị viên.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: CHI TIẾT PHÒNG TRỌ -->
+    <div class="demo-view" data-view="details">
+      <div class="details-page py-4">
+        <div class="container">
+          <button type="button" class="btn btn-light border mb-3 fw-bold" data-nav="home">
+            <i class="fa-solid fa-arrow-left me-1"></i> Quay lại danh sách phòng
+          </button>
+          <div id="detailsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: PHÒNG YÊU THÍCH -->
+    <div class="demo-view" data-view="favorites">
+      <div class="container py-5">
+        <div class="section-heading">
+          <div class="section-label"><span></span>Đã lưu</div>
+          <h2>Phòng trọ yêu thích của bạn</h2>
+          <p>Danh sách các phòng bạn đã đánh dấu để tiện so sánh và đặt lịch xem.</p>
+        </div>
+        <div class="room-grid" id="favoritesGrid"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: CỔNG KHÁCH THUÊ -->
+    <div class="demo-view" data-view="tenant">
+      <div class="container portal-shell">
+        <div class="portal-grid">
+          <aside class="portal-sidebar">
+            <div class="portal-brand">
+              <div class="portal-brand-mark">KT</div>
+              <div>
+                <strong class="d-block">Cổng Khách Thuê</strong>
+                <small class="text-secondary">Phạm Gia Huy · P.204</small>
+              </div>
+            </div>
+            <button type="button" class="portal-nav-btn is-active" data-tenant-tab="room">
+              <i class="fa-solid fa-door-open"></i> Phòng đang thuê
+            </button>
+            <button type="button" class="portal-nav-btn" data-tenant-tab="invoices">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Hóa đơn điện nước
+            </button>
+            <button type="button" class="portal-nav-btn" data-tenant-tab="repairs">
+              <i class="fa-solid fa-screwdriver-wrench"></i> Yêu cầu sửa chữa
+            </button>
+            <button type="button" class="portal-nav-btn" data-nav="home">
+              <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+            </button>
+          </aside>
+          <section id="tenantContent"></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: CỔNG QUẢN TRỊ (ADMIN / CHỦ TRỌ) -->
+    <div class="demo-view" data-view="admin">
+      <div class="container portal-shell">
+        <div class="portal-grid">
+          <aside class="portal-sidebar">
+            <div class="portal-brand">
+              <div class="portal-brand-mark">H88</div>
+              <div>
+                <strong class="d-block">House88 Admin</strong>
+                <small class="text-secondary">Quản lý nhà trọ</small>
+              </div>
+            </div>
+            <button type="button" class="portal-nav-btn is-active" data-admin-tab="overview">
+              <i class="fa-solid fa-chart-line"></i> Tổng quan &amp; Sơ đồ
+            </button>
+            <button type="button" class="portal-nav-btn" data-admin-tab="rooms">
+              <i class="fa-solid fa-grip"></i> Quản lý phòng trọ
+            </button>
+            <button type="button" class="portal-nav-btn" data-admin-tab="bookings">
+              <i class="fa-solid fa-clipboard-check"></i> Duyệt yêu cầu thuê
+            </button>
+            <button type="button" class="portal-nav-btn" data-admin-tab="invoices">
+              <i class="fa-solid fa-hand-holding-dollar"></i> Thu tiền &amp; Hóa đơn
+            </button>
+            <button type="button" class="portal-nav-btn" data-admin-tab="repairs">
+              <i class="fa-solid fa-screwdriver-wrench"></i> Yêu cầu sửa chữa
+            </button>
+            <button type="button" class="portal-nav-btn" data-nav="home">
+              <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+            </button>
+          </aside>
+          <section id="adminContent"></section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER (Đồng bộ từ _Footer.cshtml) -->
+  <footer class="house-footer">
+    <div class="container">
+      <div class="house-footer-grid">
+        <div class="house-footer-brand">
+          <a href="#" class="footer-brand-link" data-nav="home">House<span>88</span></a>
+          <p>Hệ thống hỗ trợ tìm kiếm, liên hệ và gửi yêu cầu thuê phòng trọ trực tuyến (Bản Demo tĩnh từ đồ án ASP.NET Core 8 MVC).</p>
+        </div>
+        <div class="house-footer-col">
+          <h4>Điều hướng</h4>
+          <a href="#" data-nav="home">Trang chủ</a>
+          <a href="#" data-nav="favorites">Phòng yêu thích</a>
+          <a href="#" data-nav="tenant">Cổng khách thuê</a>
+          <a href="#" data-nav="admin">Quản trị (Admin)</a>
+        </div>
+        <div class="house-footer-col">
+          <h4>Tài khoản Demo</h4>
+          <a href="#" data-nav="tenant">Khách thuê (P.204)</a>
+          <a href="#" data-nav="admin">Chủ trọ / Admin</a>
+        </div>
+        <div class="house-footer-col house-footer-contact">
+          <h4>Liên hệ</h4>
+          <span><i class="fas fa-user"></i> Trần Thị Hoài</span>
+          <a href="tel:0396341395"><i class="fas fa-phone-alt"></i> 0396341395</a>
+          <a href="mailto:tranthihoai6905@gmail.com"><i class="fas fa-envelope"></i> tranthihoai6905@gmail.com</a>
+          <span><i class="fas fa-map-marker-alt"></i> Phường Thắng Tam, TP. Vũng Tàu</span>
+        </div>
+      </div>
+      <div class="house-footer-bottom">
+        <span>© 2026 House88. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Thanh toán QR -->
+  <div class="modal fade" id="qrPayModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="qrModalTitle">Thanh toán hóa đơn</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="images/QR.jpg" alt="Mã QR thanh toán" class="img-fluid rounded-3 border mb-3" style="max-height:260px;" />
+          <p class="mb-1 text-muted small">Số tiền cần thanh toán</p>
+          <h4 class="fw-bold text-primary mb-2" id="qrModalAmount">0đ</h4>
+          <p class="small text-muted mb-0">Quét mã QR hoặc nhấn nút bên dưới để mô phỏng xác nhận thanh toán.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+          <button type="button" class="btn btn-primary" id="confirmQrPayBtn">Xác nhận đã chuyển khoản</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
